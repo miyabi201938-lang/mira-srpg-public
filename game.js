@@ -1392,7 +1392,7 @@ info.style.display="none";
 const old=document.querySelector("#intermissionPanel");if(old)old.remove();
 const oldTitle=document.querySelector("#titleScreen");if(oldTitle)oldTitle.remove();
 const screen=document.createElement("div");screen.id="titleScreen";
-screen.innerHTML=`<div class="title-art"><img class="title-background" src="${TITLE_IMAGE_URL}" alt="興亡のヴァルディア タイトル背景"></div><div class="title-menu"><button id="titleNew">NEW GAME</button><button id="titleContinue">CONTINUE</button><button id="titleLoad">LOAD GAME</button><button id="titleOptions">OPTIONS</button><button id="titleCredits">CREDITS</button></div>`;
+screen.innerHTML=`<div class="title-art"><img class="title-background" src="${TITLE_IMAGE_URL}" alt="興亡のヴァルディア タイトル背景"></div><div class="title-menu"><button id="titleNew">NEW GAME</button><button id="titleLoad">LOAD GAME</button><button id="titleOptions">OPTIONS</button></div>`;
 game.appendChild(screen);
 setMusicScene("title");
 screen.appendChild(makeMusicButton());
@@ -1411,14 +1411,9 @@ setTimeout(()=>{try{action();}finally{titleActionBusy=false;}},360);
 }
 const startNew=()=>{stopTitleBgm();screen.remove();resetBattle();stageNumber=1;showOpeningStory();};
 bindTitleDecision(screen.querySelector("#titleNew"),startNew);
-bindTitleDecision(screen.querySelector("#titleContinue"),()=>{
-const slots=readSaveSlots();let candidates=slots.map((slot,i)=>slot?{slot,i}:null).filter(Boolean).sort((a,b)=>(b.slot.savedAt||0)-(a.slot.savedAt||0));
-if(!candidates.length){screen.querySelectorAll(".title-menu button").forEach(b=>b.disabled=false);titleActionBusy=false;alert("セーブデータがありません。");return;}
-const i=candidates[0].i;stopTitleBgm();screen.remove();intermissionOpen=true;loadFromSlot(i);showIntermission();
-});
 bindTitleDecision(screen.querySelector("#titleLoad"),()=>{screen.remove();showTitleLoadMenu();});
 bindTitleDecision(screen.querySelector("#titleOptions"),()=>{screen.remove();showStory("設定","現在、設定項目はありません。","戻る",()=>showTitleScreen());});
-bindTitleDecision(screen.querySelector("#titleCredits"),()=>{screen.remove();showStory("クレジット","興亡のヴァルディア\n企画・制作：個人制作","戻る",()=>showTitleScreen());});
+
 }
 
 function showIntermission(){
